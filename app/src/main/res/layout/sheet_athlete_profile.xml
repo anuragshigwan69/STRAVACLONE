@@ -198,14 +198,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="MUTUAL FOLLOWS (0)"
-            android:textColor="@color/brand_orange" />
+            android:textColor="@color/text_secondary" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="O(min(deg A, deg B))"
-            android:textColor="@color/text_tertiary"
-            android:textSize="11sp" />
     </LinearLayout>
 
     <com.google.android.material.chip.ChipGroup

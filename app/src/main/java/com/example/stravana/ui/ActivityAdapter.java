@@ -58,7 +58,7 @@ public class ActivityAdapter extends RecyclerView.Adapter<ActivityAdapter.Holder
 
         h.name.setText(a.getName() != null ? a.getName() : a.getType().getLabel());
         if (a.getAttemptNumber() > 0) {
-            h.meta.setText(String.format(Locale.US, "🏆 Attempt #%d · %s · %s",
+            h.meta.setText(String.format(Locale.US, "Attempt %d · %s · %s",
                     a.getAttemptNumber(), a.getType().getLabel(), dateFormat.format(new Date(a.getStartTime()))));
         } else {
             h.meta.setText(String.format(Locale.US, "%s · %s",
@@ -69,8 +69,10 @@ public class ActivityAdapter extends RecyclerView.Adapter<ActivityAdapter.Holder
         h.speed.setText(String.format(Locale.US, "%.1f km/h",
                 GeoUtils.mpsToKmh(a.getAverageSpeedMps())));
 
+        int typeColor = Color.parseColor(a.getType().getColorHex());
         h.typeBar.setBackgroundTintList(ColorStateList.valueOf(
-                Color.parseColor(a.getType().getColorHex())));
+                Color.argb(0x26, Color.red(typeColor), Color.green(typeColor), Color.blue(typeColor))));
+        if (h.typeIcon != null) h.typeIcon.setColorFilter(typeColor);
 
         h.itemView.setOnClickListener(v -> listener.onClick(a));
         h.itemView.setOnLongClickListener(v -> {
@@ -86,11 +88,13 @@ public class ActivityAdapter extends RecyclerView.Adapter<ActivityAdapter.Holder
 
     static class Holder extends RecyclerView.ViewHolder {
         final View typeBar;
+        final android.widget.ImageView typeIcon;
         final TextView name, meta, distance, duration, speed;
 
         Holder(@NonNull View itemView) {
             super(itemView);
             typeBar = itemView.findViewById(R.id.typeBar);
+            typeIcon = itemView.findViewById(R.id.typeIcon);
             name = itemView.findViewById(R.id.activityName);
             meta = itemView.findViewById(R.id.activityMeta);
             distance = itemView.findViewById(R.id.activityDistance);

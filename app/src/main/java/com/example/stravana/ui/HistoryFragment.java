@@ -10,6 +10,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -19,6 +20,7 @@ import com.example.stravana.data.AppRepository;
 import com.example.stravana.data.UserManager;
 import com.example.stravana.datastructures.FollowGraph;
 import com.example.stravana.model.Activity;
+import com.example.stravana.model.ActivityType;
 import com.example.stravana.model.LeaderboardEntry;
 import com.example.stravana.model.User;
 import com.google.android.material.button.MaterialButton;
@@ -38,7 +40,7 @@ public class HistoryFragment extends Fragment {
     private View emptyState;
     private TextView totalDistance, totalTime, totalCount;
     private TextView userProfileAvatar, userProfileName;
-    private TextView statAge, statHeight, statWeight, statBmi;
+    private TextView statAge, statHeight, statWeight, statBmi, statBmiCategory, userProfileSubtitle;
     private TextView followNetworkSummaryText;
     private View followNetworkCard;
     private MaterialButton btnEditProfile;
@@ -65,6 +67,8 @@ public class HistoryFragment extends Fragment {
         statHeight = view.findViewById(R.id.statHeight);
         statWeight = view.findViewById(R.id.statWeight);
         statBmi = view.findViewById(R.id.statBmi);
+        statBmiCategory = view.findViewById(R.id.statBmiCategory);
+        userProfileSubtitle = view.findViewById(R.id.userProfileSubtitle);
         followNetworkCard = view.findViewById(R.id.followNetworkCard);
         followNetworkSummaryText = view.findViewById(R.id.followNetworkSummaryText);
 
@@ -135,7 +139,7 @@ public class HistoryFragment extends Fragment {
                 int followers = graph.getFollowersCount(myId);
                 int mutuals = graph.getBidirectionalFollows(myId).size();
                 followNetworkSummaryText.setText(String.format(Locale.US,
-                        "%d Following · %d Followers · %d Mutuals", following, followers, mutuals));
+                        "%d following · %d followers · %d mutual", following, followers, mutuals));
             });
         }
     }
@@ -174,11 +178,27 @@ public class HistoryFragment extends Fragment {
         User user = UserManager.getCurrentUser();
         userProfileName.setText(user.getName());
         userProfileAvatar.setText(user.getInitials());
+        UiKit.styleAvatar(userProfileAvatar, user.getId());
+        if (userProfileSubtitle != null) {
+            ActivityType sport = ActivityType.fromName(user.getPrimarySport());
+            userProfileSubtitle.setText(sport.getLabel() + " · Stravana athlete");
+        }
 
         statAge.setText(user.getAge() > 0 ? user.getAge() + " yrs" : "--");
         statHeight.setText(user.getHeightCm() > 0 ? String.format(Locale.US, "%.0f cm", user.getHeightCm()) : "--");
         statWeight.setText(user.getWeightKg() > 0 ? String.format(Locale.US, "%.0f kg", user.getWeightKg()) : "--");
-        statBmi.setText(user.getBmiLabel());
+        String bmiCategory = user.getBmiCategory();
+        if (bmiCategory == null) {
+            statBmi.setText("--");
+            statBmiCategory.setText("BMI");
+            statBmi.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary));
+        } else {
+            statBmi.setText(String.format(Locale.US, "%.1f", user.getBmi()));
+            statBmiCategory.setText("BMI " + bmiCategory);
+            int color = "Normal".equals(bmiCategory) ? R.color.brand_green
+                    : "Obese".equals(bmiCategory) ? R.color.danger : R.color.brand_amber;
+            statBmi.setTextColor(ContextCompat.getColor(requireContext(), color));
+        }
     }
 
     private void confirmLogout() {

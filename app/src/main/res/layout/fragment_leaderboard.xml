@@ -32,7 +32,7 @@
         app:layout_constraintBottom_toBottomOf="@id/backButton"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/backButton"
-        tools:text="6 attempts · O(k log n)" />
+        tools:text="6 attempts" />
 
     <TextView
         android:id="@+id/segmentTitle"

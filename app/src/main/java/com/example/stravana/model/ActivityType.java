@@ -6,8 +6,8 @@ package com.example.stravana.model;
  */
 public enum ActivityType {
     RUNNING("Running", "#FC4C02"),
-    CYCLING("Cycling", "#0073C6"),
-    WALKING("Walking", "#2F9E44");
+    CYCLING("Cycling", "#3B8EEA"),
+    WALKING("Walking", "#34C77B");
 
     private final String label;
     private final String colorHex;

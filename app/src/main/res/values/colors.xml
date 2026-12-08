@@ -1,36 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand: Strava-inspired high-contrast orange on near-black -->
+    <!-- Brand -->
     <color name="brand_orange">#FC4C02</color>
     <color name="brand_orange_dark">#C23A00</color>
-    <color name="brand_blue">#0073C6</color>
-    <color name="brand_green">#2F9E44</color>
+    <color name="brand_orange_soft">#FF7A3D</color>
+    <color name="brand_blue">#3B8EEA</color>
+    <color name="brand_green">#34C77B</color>
+    <color name="brand_amber">#F5A524</color>
 
-    <!-- Dark surfaces (primary theme) -->
-    <color name="surface_bg">#0B0B0C</color>
-    <color name="surface_card">#161719</color>
-    <color name="surface_card_alt">#1F2023</color>
-    <color name="surface_elevated">#26282C</color>
+    <!-- Tinted fills for pills and badges (≈14% alpha) -->
+    <color name="tint_orange">#24FC4C02</color>
+    <color name="tint_green">#2434C77B</color>
+    <color name="tint_blue">#243B8EEA</color>
+    <color name="tint_amber">#24F5A524</color>
+
+    <!-- Dark surfaces, from back to front -->
+    <color name="surface_bg">#0D0E10</color>
+    <color name="surface_card">#16171A</color>
+    <color name="surface_card_alt">#1E1F23</color>
+    <color name="surface_elevated">#282A2F</color>
+    <color name="surface_stat">#1B1C20</color>
 
     <!-- Text -->
-    <color name="text_primary">#FFFFFF</color>
-    <color name="text_secondary">#9AA0A6</color>
-    <color name="text_tertiary">#5F6368</color>
+    <color name="text_primary">#F5F6F7</color>
+    <color name="text_secondary">#A0A5AD</color>
+    <color name="text_tertiary">#6C717A</color>
     <color name="text_on_orange">#FFFFFF</color>
 
-    <!-- Accents -->
+    <!-- Podium -->
     <color name="gold">#FFC53D</color>
     <color name="silver">#C9CED6</color>
     <color name="bronze">#D08B4E</color>
 
-    <color name="divider">#2A2C30</color>
+    <color name="divider">#25272C</color>
+    <color name="stroke_subtle">#202226</color>
     <color name="danger">#FF5A5F</color>
 
     <!-- Map overlay -->
     <color name="map_route">#FC4C02</color>
     <color name="map_overlay_scrim">#B3000000</color>
 
-    <!-- Light surfaces (used by the map-friendly theme) -->
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
 </resources>

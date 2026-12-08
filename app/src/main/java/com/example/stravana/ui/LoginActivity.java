@@ -91,7 +91,7 @@ public class LoginActivity extends AppCompatActivity {
         // Save complete profile locally & to Firebase Firestore
         UserManager.saveUserProfile(name, "Stravana Athlete", age, height, weight, sport);
 
-        Toast.makeText(this, "Welcome to Stravana, " + name + "! ⚡", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "Welcome, " + name + "!", Toast.LENGTH_SHORT).show();
 
         // Launch Main Feed
         Intent intent = new Intent(this, MainActivity.class);

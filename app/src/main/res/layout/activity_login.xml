@@ -32,14 +32,15 @@
                     android:layout_width="80dp"
                     android:layout_height="80dp"
                     android:background="@drawable/bg_circle_orange"
-                    android:backgroundTint="#26FC4C02" />
+                    android:backgroundTint="@color/tint_orange" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:text="⚡"
-                    android:textSize="36sp" />
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_stat_track"
+                    app:tint="@color/brand_orange" />
             </FrameLayout>
 
             <TextView
@@ -47,10 +48,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:fontFamily="sans-serif-black"
-                android:letterSpacing="0.12"
+                android:letterSpacing="0.08"
                 android:text="STRAVANA"
                 android:textColor="@color/brand_orange"
-                android:textSize="36sp" />
+                android:textSize="32sp" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -60,17 +61,17 @@
                 android:backgroundTint="@color/surface_card_alt"
                 android:paddingHorizontal="12dp"
                 android:paddingVertical="4dp"
-                android:text="🔥 UNLEASH YOUR PACE"
-                android:textColor="@color/white"
+                android:text="Run. Ride. Walk. Compete."
+                android:textColor="@color/text_primary"
                 android:textSize="12sp"
-                android:textStyle="bold" />
+                android:fontFamily="sans-serif-medium" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:gravity="center"
-                android:text="Set up your athlete identity to sync runs, challenge friends, and dominate segment leaderboards."
+                android:text="Set up your profile to track workouts, follow friends and race segment leaderboards."
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
         </LinearLayout>
@@ -95,10 +96,11 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="ATHLETE IDENTITY"
-                    android:textColor="@color/brand_orange"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
+                    android:text="Profile"
+                    android:textAllCaps="true"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp"
                     android:letterSpacing="0.08" />
 
                 <!-- Name Input -->
@@ -129,10 +131,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
-                    android:text="BODY METRICS (CALORIE &amp; BMI ENGINE)"
-                    android:textColor="@color/brand_orange"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
+                    android:text="Body metrics"
+                    android:textAllCaps="true"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp"
                     android:letterSpacing="0.08" />
 
                 <!-- Age, Height, Weight Grid -->
@@ -223,10 +226,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
-                    android:text="PRIMARY DISCIPLINE"
-                    android:textColor="@color/brand_orange"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
+                    android:text="Main sport"
+                    android:textAllCaps="true"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp"
                     android:letterSpacing="0.08" />
 
                 <!-- Sport Chips -->
@@ -239,28 +243,28 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipRunning"
-                        style="@style/Widget.MaterialComponents.Chip.Choice"
+                        style="@style/Widget.Stravana.FilterChip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checked="true"
-                        android:text="🏃 Running"
-                        android:textColor="@color/white" />
+                        android:text="Running"
+                        android:checkable="true" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipCycling"
-                        style="@style/Widget.MaterialComponents.Chip.Choice"
+                        style="@style/Widget.Stravana.FilterChip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="🚴 Cycling"
-                        android:textColor="@color/white" />
+                        android:text="Cycling"
+                        android:checkable="true" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipWalking"
-                        style="@style/Widget.MaterialComponents.Chip.Choice"
+                        style="@style/Widget.Stravana.FilterChip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="🚶 Walking"
-                        android:textColor="@color/white" />
+                        android:text="Walking"
+                        android:checkable="true" />
                 </com.google.android.material.chip.ChipGroup>
 
                 <!-- Big High-Energy CTA Button -->
@@ -270,9 +274,8 @@
                     android:layout_height="56dp"
                     android:layout_marginTop="28dp"
                     android:backgroundTint="@color/brand_orange"
-                    android:fontFamily="sans-serif-black"
-                    android:letterSpacing="0.05"
-                    android:text="ENTER STRAVANA 🚀"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Continue"
                     android:textColor="@color/white"
                     android:textSize="15sp"
                     app:cornerRadius="14dp" />
@@ -286,7 +289,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:gravity="center"
-            android:text="⚡ Real-time Firebase Cloud Database · Instant Multi-Device Sync"
+            android:text="Your activities sync securely across devices."
             android:textColor="@color/text_tertiary"
             android:textSize="12sp" />
 

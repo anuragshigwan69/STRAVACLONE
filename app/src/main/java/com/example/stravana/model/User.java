@@ -154,6 +154,17 @@ public class User {
         return String.format(Locale.US, "%.1f (%s)", bmi, cat);
     }
 
+    /** BMI band name, or null when height/weight are unknown. */
+    @com.google.firebase.firestore.Exclude
+    public String getBmiCategory() {
+        double bmi = getBmi();
+        if (bmi <= 0) return null;
+        if (bmi < 18.5) return "Underweight";
+        if (bmi < 25.0) return "Normal";
+        if (bmi < 30.0) return "Overweight";
+        return "Obese";
+    }
+
     /** Builds initials from a display name, e.g. "Alex Morgan" -> "AM". */
     public static String initialsOf(String displayName) {
         if (displayName == null || displayName.trim().isEmpty()) return "?";

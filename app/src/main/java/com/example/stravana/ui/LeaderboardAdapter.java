@@ -125,8 +125,7 @@ public class LeaderboardAdapter extends RecyclerView.Adapter<LeaderboardAdapter.
             h.name.setTypeface(null, android.graphics.Typeface.BOLD);
         } else {
             h.root.setBackgroundColor(Color.TRANSPARENT);
-            h.avatar.setBackgroundTintList(ColorStateList.valueOf(
-                    ContextCompat.getColor(context, R.color.surface_elevated)));
+            UiKit.styleAvatar(h.avatar, entry.getUserId() != null ? entry.getUserId() : entry.getAthleteName());
             h.name.setTypeface(null, android.graphics.Typeface.NORMAL);
         }
 

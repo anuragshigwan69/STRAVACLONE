@@ -157,11 +157,12 @@ public class AthleteProfileBottomSheet extends BottomSheetDialogFragment {
 
         name.setText(displayName);
         avatar.setText(displayInitials);
+        UiKit.styleAvatar(avatar, target != null && target.getId() != null ? target.getId() : targetId);
 
         if (target != null) {
             String sport = target.getPrimarySport() != null ? target.getPrimarySport() : "RUNNING";
-            String sportLabel = "CYCLING".equalsIgnoreCase(sport) ? "🚴 Cycling"
-                    : "WALKING".equalsIgnoreCase(sport) ? "🚶 Walking" : "🏃 Running";
+            String sportLabel = com.example.stravana.model.ActivityType
+                    .fromName(sport.toUpperCase(java.util.Locale.US)).getLabel();
             String bio = target.getBio() != null && !target.getBio().isEmpty()
                     ? target.getBio() : "Stravana Athlete";
             meta.setText(sportLabel + " · " + bio);
@@ -185,8 +186,8 @@ public class AthleteProfileBottomSheet extends BottomSheetDialogFragment {
             followButton.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary));
 
             List<String> bidirectional = graph.getBidirectionalFollows(myId);
-            bindMutualChips(bidirectional, byId, "You have no mutual (bidirectional) follows yet.");
-            mutualHeader.setText(String.format(Locale.US, "BIDIRECTIONAL MUTUALS (%d)", bidirectional.size()));
+            bindMutualChips(bidirectional, byId, "You have no mutual follows yet.");
+            mutualHeader.setText(String.format(Locale.US, "MUTUAL FOLLOWS (%d)", bidirectional.size()));
             return;
         }
 

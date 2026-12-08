@@ -132,6 +132,7 @@ public class FeedFragment extends Fragment {
             }
             if (activeUserAvatar != null) {
                 activeUserAvatar.setText(current != null && current.getInitials() != null ? current.getInitials() : "AT");
+                UiKit.styleAvatar(activeUserAvatar, current != null ? current.getId() : null);
             }
         } catch (Exception e) {
             android.util.Log.e("FeedFragment", "User display error: " + e.getMessage());
@@ -161,14 +162,14 @@ public class FeedFragment extends Fragment {
                     allFeedActivities.clear();
                     if (activities != null) allFeedActivities.addAll(activities);
                     renderFeed();
-                    cloudStatusBadge.setText("🟢 Firebase Live");
+                    setCloudStatus(true);
                 }
 
                 @Override
                 public void onError(Exception e) {
                     if (!isAdded()) return;
                     swipeRefresh.setRefreshing(false);
-                    cloudStatusBadge.setText("🟠 Offline Cache");
+                    setCloudStatus(false);
                 }
             });
         }
@@ -182,7 +183,7 @@ public class FeedFragment extends Fragment {
                 int followingCount = currentGraph.getFollowingCount(myId);
                 if (followNetworkBadgeText != null) {
                     followNetworkBadgeText.setText(followingCount > 0
-                            ? String.format(Locale.US, "Network (%d)", followingCount)
+                            ? String.format(Locale.US, "Network · %d", followingCount)
                             : "Network");
                 }
                 if (followingOnly) {
@@ -222,5 +223,19 @@ public class FeedFragment extends Fragment {
             networkHandle.remove();
             networkHandle = null;
         }
+    }
+
+    private void setCloudStatus(boolean live) {
+        if (cloudStatusBadge == null) return;
+        int color = androidx.core.content.ContextCompat.getColor(requireContext(),
+                live ? R.color.brand_green : R.color.brand_amber);
+        int tint = androidx.core.content.ContextCompat.getColor(requireContext(),
+                live ? R.color.tint_green : R.color.tint_amber);
+        cloudStatusBadge.setText(live ? "Live" : "Offline");
+        cloudStatusBadge.setTextColor(color);
+        androidx.core.view.ViewCompat.setBackgroundTintList(cloudStatusBadge,
+                android.content.res.ColorStateList.valueOf(tint));
+        android.graphics.drawable.Drawable[] d = cloudStatusBadge.getCompoundDrawablesRelative();
+        if (d[0] != null) d[0].mutate().setTint(color);
     }
 }

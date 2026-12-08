@@ -8,101 +8,105 @@
     android:background="@color/surface_bg"
     android:orientation="vertical">
 
-    <!-- Top App Bar -->
+    <!-- Top bar: wordmark · live status · profile -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/surface_card"
+        android:layout_height="64dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        android:paddingTop="12dp"
-        android:paddingBottom="12dp">
+        android:paddingHorizontal="16dp">
 
         <TextView
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:fontFamily="sans-serif-black"
-            android:letterSpacing="0.08"
+            android:letterSpacing="0.06"
+            android:maxLines="1"
             android:text="STRAVANA"
             android:textColor="@color/brand_orange"
-            android:textSize="20sp" />
+            android:textSize="19sp" />
 
-        <!-- Firebase Cloud Status Badge -->
         <TextView
             android:id="@+id/cloudStatusBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="12dp"
+            android:layout_marginStart="10dp"
             android:background="@drawable/bg_pill"
-            android:backgroundTint="#262F9E44"
+            android:backgroundTint="@color/tint_green"
+            android:drawableStart="@drawable/bg_live_dot"
+            android:drawablePadding="5dp"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center_vertical"
+            android:maxLines="1"
             android:paddingHorizontal="8dp"
-            android:paddingVertical="4dp"
-            android:text="🟢 Firebase Live"
+            android:paddingVertical="3dp"
+            android:text="Live"
             android:textColor="@color/brand_green"
-            android:textSize="11sp"
-            android:textStyle="bold" />
+            android:textSize="11sp" />
 
-        <!-- Current Athlete Profile Button -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
         <LinearLayout
             android:id="@+id/btnActiveUser"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="40dp"
             android:background="@drawable/bg_pill"
             android:backgroundTint="@color/surface_card_alt"
             android:clickable="true"
             android:focusable="true"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingStart="4dp"
-            android:paddingEnd="10dp"
-            android:paddingVertical="4dp">
+            android:paddingEnd="10dp">
 
             <TextView
                 android:id="@+id/activeUserAvatar"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
                 android:background="@drawable/bg_circle_orange"
+                android:fontFamily="sans-serif-medium"
                 android:gravity="center"
                 android:text="ME"
                 android:textColor="@color/white"
-                android:textSize="11sp"
-                android:textStyle="bold" />
+                android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/activeUserName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
+                android:layout_marginStart="8dp"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:maxWidth="96dp"
+                android:maxLines="1"
                 android:text="You"
                 android:textColor="@color/text_primary"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:textSize="13sp" />
 
             <ImageView
                 android:layout_width="16dp"
                 android:layout_height="16dp"
-                android:layout_marginStart="4dp"
-                android:src="@drawable/ic_chevron_right"
+                android:layout_marginStart="2dp"
+                android:contentDescription="@null"
                 android:rotation="90"
+                android:src="@drawable/ic_chevron_right"
                 app:tint="@color/text_secondary" />
         </LinearLayout>
     </LinearLayout>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/divider" />
-
-    <!-- Sub-header: Feed Filter + Follow Network -->
+    <!-- Filters + network shortcut -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        android:paddingVertical="8dp">
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="6dp">
 
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/feedFilterGroup"
@@ -120,7 +124,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="All Athletes" />
+                android:text="Everyone" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipFeedFollowing"
@@ -133,15 +137,15 @@
         <LinearLayout
             android:id="@+id/btnFollowNetwork"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="36dp"
             android:background="@drawable/bg_pill"
-            android:backgroundTint="#26FC4C02"
+            android:backgroundTint="@color/tint_orange"
             android:clickable="true"
             android:focusable="true"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="6dp">
+            android:paddingHorizontal="12dp">
 
             <ImageView
                 android:layout_width="16dp"
@@ -155,14 +159,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
                 android:text="Network"
                 android:textColor="@color/brand_orange"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Pull to Refresh Feed -->
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeRefresh"
         android:layout_width="match_parent"
@@ -177,10 +181,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
-                android:paddingBottom="72dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="24dp"
                 tools:listitem="@layout/item_feed_activity" />
 
-            <!-- Empty State -->
             <LinearLayout
                 android:id="@+id/emptyState"
                 android:layout_width="match_parent"
@@ -188,33 +192,40 @@
                 android:layout_gravity="center"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:padding="32dp"
+                android:padding="40dp"
                 android:visibility="gone"
                 tools:visibility="visible">
 
-                <TextView
-                    android:layout_width="64dp"
-                    android:layout_height="64dp"
-                    android:background="@drawable/bg_circle_muted"
-                    android:gravity="center"
-                    android:text="👥"
-                    android:textSize="28sp" />
+                <FrameLayout
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:background="@drawable/bg_circle_muted">
+
+                    <ImageView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_people"
+                        app:tint="@color/text_secondary" />
+                </FrameLayout>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="No friend activities yet"
+                    android:layout_marginTop="18dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Your feed is quiet"
                     android:textColor="@color/text_primary"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
+                    android:textSize="17sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:gravity="center"
-                    android:text="Install the app on your friends' phones and record runs — real activities will appear here live in real time!"
+                    android:lineSpacingExtra="2dp"
+                    android:text="Record an activity or follow other athletes — their workouts show up here in real time."
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
             </LinearLayout>

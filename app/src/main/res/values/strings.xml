@@ -81,7 +81,7 @@
 
     <!-- Follow Network (Feature 1) -->
     <string name="follow_network_title">Follow Network</string>
-    <string name="follow_network_subtitle">Directed Graph · O(1) edge lookup</string>
+    <string name="follow_network_subtitle">Follow athletes and see who follows you back</string>
     <string name="follow">Follow</string>
     <string name="following">Following</string>
     <string name="followers">Followers</string>

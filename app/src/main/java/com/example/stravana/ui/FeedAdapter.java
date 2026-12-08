@@ -125,6 +125,7 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.FeedViewHolder
                 initials = User.initialsOf(athleteName);
             }
             avatar.setText(initials);
+            UiKit.styleAvatar(avatar, activity.getUserId() != null ? activity.getUserId() : athleteName);
 
             View.OnClickListener openProfile = v -> {
                 if (athleteListener != null) {
@@ -146,20 +147,8 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.FeedViewHolder
 
             // 3. Activity Type Badge
             ActivityType type = activity.getType() != null ? activity.getType() : ActivityType.RUNNING;
-            String typeEmoji;
-            switch (type) {
-                case CYCLING:
-                    typeEmoji = "🚴 Cycling";
-                    break;
-                case WALKING:
-                    typeEmoji = "🚶 Walking";
-                    break;
-                case RUNNING:
-                default:
-                    typeEmoji = "🏃 Running";
-                    break;
-            }
-            typeBadge.setText(typeEmoji);
+            typeBadge.setText(type.getLabel());
+            UiKit.styleTypePill(typeBadge, type);
             paceLabel.setText(R.string.avg_speed);
 
             // Challenge Tag & Attempt handling
@@ -169,9 +158,9 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.FeedViewHolder
             if (isChallenge) {
                 challengeBadgePill.setVisibility(View.VISIBLE);
                 if (attempt > 0) {
-                    challengeTagText.setText(String.format(Locale.US, "🏆 CHALLENGE ATTEMPT #%d", attempt));
+                    challengeTagText.setText(String.format(Locale.US, "Challenge · Attempt %d", attempt));
                 } else {
-                    challengeTagText.setText("🏆 CHALLENGE ATTEMPT");
+                    challengeTagText.setText("Challenge");
                 }
             } else {
                 challengeBadgePill.setVisibility(View.GONE);
@@ -187,14 +176,12 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.FeedViewHolder
             // 5. Segment Badge
             if (activity.getSegmentName() != null && !activity.getSegmentName().isEmpty()) {
                 segmentBadge.setVisibility(View.VISIBLE);
-                if (attempt > 0) {
-                    segmentBadge.setText(String.format(Locale.US, "⚡ Attempt #%d · %s", attempt, activity.getSegmentName()));
-                } else {
-                    segmentBadge.setText("⚡ " + activity.getSegmentName());
-                }
+                segmentBadge.setText(attempt > 0
+                        ? String.format(Locale.US, "Segment · Attempt %d", attempt)
+                        : "Segment effort");
             } else if (activity.getSegmentId() != null && !activity.getSegmentId().isEmpty()) {
                 segmentBadge.setVisibility(View.VISIBLE);
-                segmentBadge.setText("⚡ Segment Attempt");
+                segmentBadge.setText("Segment effort");
             } else {
                 segmentBadge.setVisibility(View.GONE);
             }
@@ -206,7 +193,7 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.FeedViewHolder
 
             // 7. Kudos Button
             int kudos = activity.getKudosCount();
-            btnKudos.setText(kudos > 0 ? String.format(Locale.US, "👏 %d Kudos", kudos) : "👏 Give Kudos");
+            btnKudos.setText(kudosLabel(kudos));
 
             btnKudos.setOnClickListener(v -> {
                 // Animate button
@@ -214,7 +201,7 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.FeedViewHolder
                         v.animate().scaleX(1.0f).scaleY(1.0f).setDuration(120).start()).start();
 
                 activity.setKudosCount(activity.getKudosCount() + 1);
-                btnKudos.setText(String.format(Locale.US, "👏 %d Kudos", activity.getKudosCount()));
+                btnKudos.setText(kudosLabel(activity.getKudosCount()));
 
                 if (listener != null) {
                     listener.onKudosClicked(activity, position);
@@ -222,7 +209,13 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.FeedViewHolder
             });
 
             // 8. Cloud status
-            syncStatus.setText(activity.getFirebaseId() != null ? "☁️ Cloud Synced" : "📱 Local");
+            syncStatus.setText(activity.getFirebaseId() != null ? "Synced" : "Saved on device");
         }
     }
+
+        private static String kudosLabel(int kudos) {
+            if (kudos <= 0) return "Give kudos";
+            return kudos == 1 ? "1 kudos" : String.format(Locale.US, "%d kudos", kudos);
+        }
+
 }

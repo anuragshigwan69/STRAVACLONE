@@ -151,8 +151,8 @@ public class FollowNetworkFragment extends Fragment {
         followingCountText.setText(String.valueOf(followingCount));
         followersCountText.setText(String.valueOf(followersCount));
         mutualCountText.setText(String.valueOf(mutualCount));
-        graphStatsPill.setText(String.format(Locale.US, "V=%d · E=%d",
-                graph.getVertexCount(), graph.getEdgeCount()));
+        graphStatsPill.setText(String.format(Locale.US, "%d %s",
+                graph.getVertexCount(), graph.getVertexCount() == 1 ? "athlete" : "athletes"));
 
         List<User> filtered = new ArrayList<>();
         for (User u : latestSnapshot.getAthletes()) {

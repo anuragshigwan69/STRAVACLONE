@@ -62,7 +62,7 @@
                 android:paddingTop="6dp"
                 android:paddingEnd="12dp"
                 android:paddingBottom="6dp"
-                android:text="✏️ Draw Route"
+                android:text="Draw route"
                 android:textColor="@color/brand_orange"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -349,7 +349,7 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/pauseButton"
-        style="@style/Widget.Material3.Button.OutlinedButton"
+        style="@style/Widget.Stravana.Button.Tonal"
         android:layout_width="0dp"
         android:layout_height="54dp"
         android:layout_marginStart="16dp"
@@ -366,18 +366,18 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/finishButton"
-        style="@style/Widget.Material3.Button.OutlinedButton"
+        style="@style/Widget.Stravana.Button"
         android:layout_width="0dp"
         android:layout_height="54dp"
         android:layout_marginStart="8dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="12dp"
         android:text="@string/finish"
-        android:textColor="@color/brand_orange"
+        android:textColor="@color/white"
+        app:backgroundTint="@color/brand_orange"
         android:textSize="16sp"
         android:visibility="gone"
         app:cornerRadius="27dp"
-        app:strokeColor="@color/brand_orange"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/pauseButton" />

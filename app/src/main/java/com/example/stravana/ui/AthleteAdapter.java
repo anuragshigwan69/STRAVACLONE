@@ -65,6 +65,7 @@ public class AthleteAdapter extends RecyclerView.Adapter<AthleteAdapter.Holder> 
         h.name.setText(name);
         h.avatar.setText(u.getInitials() != null && !u.getInitials().isEmpty()
                 ? u.getInitials() : User.initialsOf(name));
+        UiKit.styleAvatar(h.avatar, u.getId());
 
         // O(1) directed graph checks
         boolean iFollow = graph.isFollowing(currentUserId, u.getId());
@@ -74,9 +75,7 @@ public class AthleteAdapter extends RecyclerView.Adapter<AthleteAdapter.Holder> 
 
         String sport = u.getPrimarySport() != null ? u.getPrimarySport() : "RUNNING";
         String sportBadge;
-        if ("CYCLING".equalsIgnoreCase(sport)) sportBadge = "🚴 Cycling";
-        else if ("WALKING".equalsIgnoreCase(sport)) sportBadge = "🚶 Walking";
-        else sportBadge = "🏃 Running";
+        sportBadge = com.example.stravana.model.ActivityType.fromName(sport.toUpperCase(Locale.US)).getLabel();
 
         if (mutualCount > 0) {
             h.subtitle.setText(String.format(Locale.US, "%s · %d mutual %s",
@@ -89,14 +88,14 @@ public class AthleteAdapter extends RecyclerView.Adapter<AthleteAdapter.Holder> 
 
         if (mutual) {
             h.badge.setVisibility(View.VISIBLE);
-            h.badge.setText("🤝 Mutual follow");
+            h.badge.setText("Mutual");
             h.badge.setTextColor(ContextCompat.getColor(ctx, R.color.brand_green));
-            h.badge.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#262F9E44")));
+            h.badge.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(ctx, R.color.tint_green)));
         } else if (followsMe) {
             h.badge.setVisibility(View.VISIBLE);
-            h.badge.setText("✓ Follows you back");
+            h.badge.setText("Follows you");
             h.badge.setTextColor(ContextCompat.getColor(ctx, R.color.brand_green));
-            h.badge.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#262F9E44")));
+            h.badge.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(ctx, R.color.tint_green)));
         } else {
             h.badge.setVisibility(View.GONE);
         }

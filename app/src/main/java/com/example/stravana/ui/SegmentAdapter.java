@@ -97,9 +97,9 @@ public class SegmentAdapter extends RecyclerView.Adapter<SegmentAdapter.Holder> 
 
         // The fastest row comes straight from heap.peek() - O(1) (only if completed).
         h.fastestTime.setText(best != null && best.isCompleted() ? best.getTimeLabel() : "--:--");
-        h.leaderName.setText(best != null && best.isCompleted() ? best.getAthleteName() : "No completions yet");
+        h.leaderName.setText(best != null && best.isCompleted() ? best.getAthleteName() : "Be the first");
         h.attempts.setText(total != null && total > 0
-                ? total + (total == 1 ? " attempt" : " attempts") : "0 attempts");
+                ? total + (total == 1 ? " attempt" : " attempts") : "No attempts");
 
         h.itemView.setOnClickListener(v -> listener.onSegmentClick(s));
     }

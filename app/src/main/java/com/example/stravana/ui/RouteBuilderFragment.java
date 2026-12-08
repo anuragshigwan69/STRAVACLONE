@@ -295,7 +295,7 @@ public class RouteBuilderFragment extends Fragment {
             if (!isAdded()) return;
             trimActivity = activity;
             if (activity != null && activity.getName() != null) {
-                routeModeSubtitle.setText(activity.getName() + " · O(1) Undo Stack");
+                routeModeSubtitle.setText(activity.getName() + " · Trim your GPS track");
             }
         });
         repo.loadRoute(trimActivityId, points -> {
@@ -345,7 +345,7 @@ public class RouteBuilderFragment extends Fragment {
                 if (!isAdded() || isAnimatingClear) return false;
                 if (engine.addWaypoint(latLng.getLatitude(), latLng.getLongitude())) {
                     if (trimActivityId <= 0 && !engine.isCheckpointsHidden()) {
-                        mapInstructionPill.setText("Tap map to add checkpoints · Undo pops last");
+                        mapInstructionPill.setText("Tap the map to add checkpoints");
                     }
                     renderRouteAndStats();
                     pulseStackCounter();
@@ -523,7 +523,7 @@ public class RouteBuilderFragment extends Fragment {
                     engine.clear();
                     isAnimatingClear = false;
                     if (trimActivityId <= 0) {
-                        mapInstructionPill.setText("Stack cleared (0) · Back at Start");
+                        mapInstructionPill.setText("Cleared · back at start");
                     } else {
                         mapInstructionPill.setText("Track cleared (0)");
                     }
@@ -573,8 +573,8 @@ public class RouteBuilderFragment extends Fragment {
         waypointCountValue.setText(String.valueOf(checkpoints));
         stackDepthValue.setText(String.valueOf(stackSize));
         stackBadge.setText(stackSize == 0
-                ? "Stack: 0 (null)"
-                : String.format(Locale.US, "Stack: %d %s", stackSize, stackSize == 1 ? "edit" : "edits"));
+                ? "No edits"
+                : String.format(Locale.US, "%d %s", stackSize, stackSize == 1 ? "edit" : "edits"));
 
         boolean canUndo = !isAnimatingClear && engine.canUndo();
         btnUndo.setEnabled(canUndo);

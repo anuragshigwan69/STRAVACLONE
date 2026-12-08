@@ -48,7 +48,7 @@
             android:id="@+id/routeModeSubtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="LIFO Stack · O(1) Undo"
+            android:text="Tap the map to add points · undo anytime"
             android:textColor="@color/text_secondary"
             android:textSize="11sp" />
     </LinearLayout>
@@ -61,7 +61,7 @@
         android:background="@drawable/bg_pill"
         android:paddingHorizontal="10dp"
         android:paddingVertical="4dp"
-        android:text="Stack: 0 edits"
+        android:text="No edits"
         android:textColor="@color/brand_orange"
         android:textSize="11sp"
         android:textStyle="bold"
@@ -119,7 +119,7 @@
                 android:focusable="true"
                 android:paddingHorizontal="12dp"
                 android:paddingVertical="7dp"
-                android:text="📍 Center GPS"
+                android:text="Re-center"
                 android:textColor="@color/brand_orange"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -218,7 +218,7 @@
                 style="@style/Text.MetricLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Stack Size"
+                android:text="Edits"
                 android:textSize="10sp" />
         </LinearLayout>
     </LinearLayout>
