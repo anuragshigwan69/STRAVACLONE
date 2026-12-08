@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Stravana</string>
+
+    <!-- Navigation -->
+    <string name="nav_feed">Feed</string>
+    <string name="nav_record">Record</string>
+    <string name="nav_segments">Segments</string>
+    <string name="nav_history">You</string>
+
+    <!-- Social Feed -->
+    <string name="feed_title">Activity Feed</string>
+    <string name="friends_feed">Friends &amp; Following</string>
+    <string name="kudos">Kudos</string>
+    <string name="give_kudos">Kudos</string>
+    <string name="switch_athlete">Switch Athlete</string>
+    <string name="add_friend">Add Friend</string>
+    <string name="simulate_activity">Simulate Activity</string>
+    <string name="cloud_live">Firebase Live</string>
+
+    <!-- Record screen -->
+    <string name="record_title">Record</string>
+    <string name="distance">Distance</string>
+    <string name="duration">Duration</string>
+    <string name="avg_speed">Avg speed</string>
+    <string name="current_speed">Speed</string>
+    <string name="elevation">Elevation</string>
+    <string name="start">Start</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="finish">Finish</string>
+    <string name="discard">Discard</string>
+    <string name="acquiring_gps">Acquiring GPS…</string>
+    <string name="gps_ready">GPS ready</string>
+    <string name="running">Running</string>
+    <string name="cycling">Cycling</string>
+    <string name="walking">Walking</string>
+    <string name="segment_label">Segment</string>
+    <string name="no_segment">Free activity</string>
+    <string name="choose_segment">Choose a segment</string>
+    <string name="choose_segment_subtitle">Record against a segment to appear on its leaderboard.</string>
+    <string name="free_ride">Free activity</string>
+    <string name="free_ride_subtitle">Track without submitting to a leaderboard.</string>
+
+    <!-- Leaderboard -->
+    <string name="leaderboard">Leaderboard</string>
+    <string name="segments_title">Segments</string>
+    <string name="filter_all">All</string>
+    <string name="fastest_time">Fastest time</string>
+    <string name="your_rank">Your rank</string>
+    <string name="not_ranked">Not yet</string>
+    <string name="attempts">attempts</string>
+    <string name="rank">Rank</string>
+    <string name="athlete">Athlete</string>
+    <string name="time">Time</string>
+    <string name="record_segment">Record this segment</string>
+    <string name="cr_badge">CR</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="history_empty">No activities yet. Tap Record to get moving.</string>
+    <string name="total_distance">Total distance</string>
+    <string name="total_time">Total time</string>
+    <string name="activity_count">Activities</string>
+    <string name="delete_activity">Delete activity</string>
+    <string name="deleted">Activity deleted</string>
+    <string name="saved">Activity saved</string>
+
+    <!-- Tracking service -->
+    <string name="tracking_channel_name">Activity tracking</string>
+    <string name="tracking_channel_desc">Shows your live recording while the screen is off.</string>
+    <string name="notification_title">Recording %1$s</string>
+    <string name="notification_paused">Recording paused</string>
+
+    <!-- Permissions -->
+    <string name="permission_title">Location permission needed</string>
+    <string name="permission_message">Stravana needs your location to plot the route and measure distance. Choose “While using the app” — or “Allow all the time” for background recording.</string>
+    <string name="permission_grant">Grant permission</string>
+    <string name="permission_denied">Location permission denied. Tracking will not be accurate.</string>
+    <string name="notification_permission_denied">Notifications disabled — the recording notification may be hidden.</string>
+
+    <!-- Follow Network (Feature 1) -->
+    <string name="follow_network_title">Follow Network</string>
+    <string name="follow_network_subtitle">Directed Graph · O(1) edge lookup</string>
+    <string name="follow">Follow</string>
+    <string name="following">Following</string>
+    <string name="followers">Followers</string>
+    <string name="mutuals">Mutuals</string>
+    <string name="follows_you_back">Follows you back</string>
+    <string name="mutual_follow">Mutual follow</string>
+    <string name="not_following_back">Does not follow you back</string>
+
+    <!-- Route Builder & Undo (Feature 4) -->
+    <string name="draw_route">Draw Route</string>
+    <string name="draw_route_title">Custom Route Builder</string>
+    <string name="trim_route_title">Trim GPS Track</string>
+    <string name="undo">Undo</string>
+    <string name="trim_point">Trim</string>
+    <string name="clear_route">Clear</string>
+    <string name="save_route">Save Route</string>
+</resources>

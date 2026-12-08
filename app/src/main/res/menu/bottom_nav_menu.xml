@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_feed"
+        android:icon="@drawable/ic_nav_feed"
+        android:title="@string/nav_feed" />
+
+    <item
+        android:id="@+id/nav_record"
+        android:icon="@drawable/ic_nav_record"
+        android:title="@string/nav_record" />
+
+    <item
+        android:id="@+id/nav_segments"
+        android:icon="@drawable/ic_nav_segments"
+        android:title="@string/nav_segments" />
+
+    <item
+        android:id="@+id/nav_history"
+        android:icon="@drawable/ic_nav_history"
+        android:title="@string/nav_history" />
+
+</menu>
