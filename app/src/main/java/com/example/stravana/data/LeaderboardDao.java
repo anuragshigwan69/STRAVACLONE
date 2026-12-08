@@ -37,6 +37,10 @@ public interface LeaderboardDao {
         insertAll(entries);
     }
 
+    /** Removes cached rows created by {@link DemoData}. */
+    @Query("DELETE FROM leaderboard_entries WHERE firebaseId LIKE 'demo_%'")
+    int deleteDemo();
+
     /** Raw (unordered) rows for a segment; the Max-Heap imposes the order. */
     @Query("SELECT * FROM leaderboard_entries WHERE segmentId = :segmentId")
     List<LeaderboardEntry> forSegment(String segmentId);

@@ -54,6 +54,10 @@ public interface ActivityDao {
     @Query("SELECT COALESCE(SUM(durationMillis), 0) FROM activities")
     LiveData<Long> observeTotalDuration();
 
+    /** Removes rows created by {@link DemoData}. */
+    @Query("DELETE FROM activities WHERE firebaseId LIKE 'demo_%'")
+    int deleteDemo();
+
     @Query("DELETE FROM activities WHERE userName IN ('Maya Chen', 'Diego Ramos', 'Priya Nair', 'Lena Fischer', 'Tom Becker', 'Sam Okafor', 'Aiko Tanaka')")
     void purgeFakeActivities();
 }

@@ -26,6 +26,9 @@ public interface FollowDao {
     @Query("DELETE FROM follow_edges")
     void deleteAll();
 
+    @Query("DELETE FROM follow_edges WHERE followerId IN (:ids) OR followeeId IN (:ids)")
+    void deleteInvolving(List<String> ids);
+
     @Query("SELECT * FROM follow_edges")
     List<FollowEdge> allSync();
 

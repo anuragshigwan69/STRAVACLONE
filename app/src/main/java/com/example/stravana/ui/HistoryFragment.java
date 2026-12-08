@@ -94,6 +94,12 @@ public class HistoryFragment extends Fragment {
 
         updateProfileDisplay();
 
+        // Hidden demo tools: long-press your avatar to add or clear sample athletes and workouts.
+        userProfileAvatar.setOnLongClickListener(v -> {
+            showDemoDataDialog();
+            return true;
+        });
+
         followNetworkCard.setOnClickListener(v -> {
             if (getActivity() instanceof MainActivity) {
                 ((MainActivity) getActivity()).openFollowNetwork();
@@ -198,6 +204,32 @@ public class HistoryFragment extends Fragment {
             int color = "Normal".equals(bmiCategory) ? R.color.brand_green
                     : "Obese".equals(bmiCategory) ? R.color.danger : R.color.brand_amber;
             statBmi.setTextColor(ContextCompat.getColor(requireContext(), color));
+        }
+    }
+
+    private void showDemoDataDialog() {
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Demo data")
+                .setMessage("Add 7 sample athletes with workouts, segment results (finished and unfinished) "
+                        + "and follow connections, including some with you. Everything is synced to the cloud "
+                        + "and can be removed again from here.")
+                .setNeutralButton("Cancel", null)
+                .setNegativeButton("Remove", (d, w) -> runDemoAction(false))
+                .setPositiveButton("Load", (d, w) -> runDemoAction(true))
+                .show();
+    }
+
+    private void runDemoAction(boolean load) {
+        Toast.makeText(requireContext(), load ? "Loading demo data…" : "Removing demo data…",
+                Toast.LENGTH_SHORT).show();
+        com.example.stravana.data.DemoData.Done done = (ok, message) -> {
+            if (!isAdded()) return;
+            Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show();
+        };
+        if (load) {
+            com.example.stravana.data.DemoData.load(requireContext(), done);
+        } else {
+            com.example.stravana.data.DemoData.remove(requireContext(), done);
         }
     }
 
