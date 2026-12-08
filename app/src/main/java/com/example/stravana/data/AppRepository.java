@@ -158,8 +158,9 @@ public class AppRepository {
                 if (entries != null && !entries.isEmpty()) {
                     io.execute(() -> {
                         try {
-                            db.leaderboardDao().insertAll(entries);
-                        } catch (Exception ignored) {
+                            db.leaderboardDao().replaceForSegment(segmentId, new ArrayList<>(entries));
+                        } catch (Exception e) {
+                            android.util.Log.w("AppRepository", "Leaderboard cache update failed: " + e.getMessage());
                         }
                     });
                     processLeaderboardWithHeap(entries, topK, cb);
@@ -379,6 +380,8 @@ public class AppRepository {
     public void deleteActivity(Activity activity, Runnable onDone) {
         io.execute(() -> {
             db.activityDao().delete(activity);
+            // Remove the cloud copy too, otherwise the deleted workout stays in the feed.
+            firebaseRepo.deleteActivity(activity.getFirebaseId());
             if (onDone != null) main.post(onDone);
         });
     }

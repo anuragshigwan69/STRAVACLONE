@@ -4,6 +4,7 @@ import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
+import androidx.room.Transaction;
 
 import com.example.stravana.model.LeaderboardEntry;
 
@@ -17,6 +18,24 @@ public interface LeaderboardDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertAll(List<LeaderboardEntry> entries);
+
+    @Query("DELETE FROM leaderboard_entries WHERE segmentId = :segmentId")
+    void deleteForSegment(String segmentId);
+
+    /**
+     * Replaces the cached rows of one segment with the latest cloud snapshot.
+     * Cloud rows carry no local primary key, so inserting them directly would
+     * add a fresh copy of every entry on each snapshot.
+     */
+    @Transaction
+    default void replaceForSegment(String segmentId, List<LeaderboardEntry> entries) {
+        deleteForSegment(segmentId);
+        if (entries == null || entries.isEmpty()) return;
+        for (LeaderboardEntry e : entries) {
+            e.setId(0);
+        }
+        insertAll(entries);
+    }
 
     /** Raw (unordered) rows for a segment; the Max-Heap imposes the order. */
     @Query("SELECT * FROM leaderboard_entries WHERE segmentId = :segmentId")

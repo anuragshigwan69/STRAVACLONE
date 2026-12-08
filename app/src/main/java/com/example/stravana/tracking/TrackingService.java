@@ -165,8 +165,9 @@ public class TrackingService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        // Sticky: if Android kills the process the session restarts the notify-only shell.
-        return START_STICKY;
+        // Session state lives in memory, so a system restart would only bring back an
+        // empty service with no foreground notification. Don't restart it.
+        return START_NOT_STICKY;
     }
 
     // ==================================================================
@@ -250,6 +251,11 @@ public class TrackingService extends Service {
 
         User currentAthlete = com.example.stravana.data.UserManager.getCurrentUser();
         Activity activity = new Activity();
+        // Attach the athlete before saving so the local row (and attempt count) has an owner
+        // even when the cloud upload has not finished or the device is offline.
+        activity.setUserId(currentAthlete.getId());
+        activity.setUserName(currentAthlete.getName());
+        activity.setUserInitials(currentAthlete.getInitials());
         if (segmentName != null && !segmentName.trim().isEmpty()) {
             activity.setName(segmentName);
         } else {

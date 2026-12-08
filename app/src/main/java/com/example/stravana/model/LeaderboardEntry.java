@@ -183,7 +183,8 @@ public class LeaderboardEntry implements Comparable<LeaderboardEntry> {
             if (byTime != 0) {
                 return byTime;
             }
-            return Long.compare(this.achievedAt, other.achievedAt);
+            // Tie on time: whoever set it first keeps the higher rank.
+            return Long.compare(other.achievedAt, this.achievedAt);
         } else {
             // Both uncompleted: rank by higher distance, then lower time
             int byDist = Double.compare(this.distanceMeters, other.distanceMeters);

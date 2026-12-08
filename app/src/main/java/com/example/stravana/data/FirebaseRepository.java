@@ -254,11 +254,8 @@ public class FirebaseRepository {
                 .addOnSuccessListener(v -> {
                     Log.i(TAG, "Activity uploaded to Firestore with ID: " + docRef.getId());
 
-                    // Submit to segment leaderboard if recorded against a segment
-                    if (activity.getSegmentId() != null && !activity.getSegmentId().isEmpty()) {
-                        submitLeaderboardEntry(activity.getSegmentId(), user, activity.getDurationMillis(),
-                                activity.getDistanceMeters(), activity.getAverageSpeedKmh(), activity.isCompletedSegment());
-                    }
+                    // The segment leaderboard entry is published by AppRepository.submitResult
+                    // (called from TrackingService.stop), so it is not submitted again here.
 
                     // Update user's lifetime stats in Firestore
                     updateUserLifetimeStats(user.getId(), activity.getDistanceMeters(), activity.getDurationMillis());
@@ -594,7 +591,7 @@ public class FirebaseRepository {
                             try {
                                 Segment seg = doc.toObject(Segment.class);
                                 if (seg != null) {
-                                    if (seg.getId().isEmpty()) seg.setId(doc.getId());
+                                    if (seg.getId() == null || seg.getId().isEmpty()) seg.setId(doc.getId());
                                     segments.add(seg);
                                 }
                             } catch (Exception e) {
@@ -604,6 +601,13 @@ public class FirebaseRepository {
                         mainHandler.post(() -> listener.onSegmentsUpdated(segments));
                     }
                 });
+    }
+
+    public void deleteActivity(@Nullable String firebaseId) {
+        if (firebaseId == null || firebaseId.trim().isEmpty()) return;
+        firestore.collection(COLLECTION_ACTIVITIES).document(firebaseId)
+                .delete()
+                .addOnFailureListener(e -> Log.w(TAG, "Failed deleting activity from Firestore", e));
     }
 
     public void updateActivityDistance(@Nullable String firebaseId, double newDistanceMeters) {
